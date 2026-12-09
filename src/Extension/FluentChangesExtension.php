@@ -4,12 +4,12 @@ namespace TractorCow\Fluent\Extension;
 
 use SilverStripe\Core\Extension;
 use SilverStripe\ORM\DataObject;
-use SilverStripe\Versioned\ChangeSetItem;
+use SilverStripe\Versioned\RecursivePublisher;
 
 /**
- * Adds locale-specific extensions to ChangeSet
+ * Adds locale-specific extensions to ChangeSetItem in silverstripe/campaign-admin
  *
- * @extends Extension<ChangeSetItem>
+ * @extends Extension<\SilverStripe\CampaignAdmin\ChangeSetItem>
  */
 class FluentChangesExtension extends Extension
 {
@@ -21,20 +21,20 @@ class FluentChangesExtension extends Extension
      */
     public static function updateChangeTypeForRecord(string &$type, ?DataObject $record): void
     {
-        if ($type !== ChangeSetItem::CHANGE_NONE || !$record) {
+        if ($type !== RecursivePublisher::CHANGE_NONE || !$record) {
             return;
         }
 
         foreach ($record->getExtensionInstances() as $extension) {
             if ($extension instanceof FluentExtension) {
-                $type = ChangeSetItem::CHANGE_MODIFIED;
+                $type = RecursivePublisher::CHANGE_MODIFIED;
                 return;
             }
         }
     }
 
     /**
-     * @see ChangeSetItem::getChangeType()
+     * @see \SilverStripe\CampaignAdmin\ChangeSetItem::getChangeType()
      *
      * @param string $type
      * @param int    $draftVersion
