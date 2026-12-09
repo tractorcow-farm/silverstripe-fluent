@@ -9,9 +9,9 @@ SilverStripe\CMS\Controllers\CMSMain:
   extensions:
     FluentLeftAndMainExtension: TractorCow\Fluent\Extension\FluentCMSMainExtension
 
-SilverStripe\Versioned\ChangeSetItem:
+SilverStripe\Versioned\RecursivePublisher:
   extensions:
-    FluentChangesExtension: TractorCow\Fluent\Extension\FluentChangesExtension
+    FluentRecursivePublisherExtension: TractorCow\Fluent\Extension\FluentRecursivePublisherExtension
 
 SilverStripe\Versioned\VersionedGridFieldItemRequest:
   extensions:
@@ -29,3 +29,12 @@ onlyif:
 SilverStripe\CMS\Model\SiteTree:
   extensions:
     FluentSiteTreeExtension: TractorCow\Fluent\Extension\FluentSiteTreeExtension
+
+---
+Name: fluentcms-campaigns
+Only:
+  moduleexists: silverstripe/campaign-admin
+---
+SilverStripe\CampaignAdmin\ChangeSetItem:
+  extensions:
+    FluentChangesExtension: TractorCow\Fluent\Extension\FluentChangesExtension
