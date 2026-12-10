@@ -25,3 +25,12 @@ onlyif:
 SilverStripe\CMS\Model\SiteTree:
   extensions:
     FluentSiteTreeExtension: TractorCow\Fluent\Extension\FluentSiteTreeExtension
+
+---
+Name: fluentcms-recursivepublisher
+Only:
+  classexists: 'SilverStripe\Versioned\RecursivePublisher'
+---
+SilverStripe\Versioned\RecursivePublisher:
+  extensions:
+    FluentRecursivePublisherExtension: TractorCow\Fluent\Extension\FluentRecursivePublisherExtension
