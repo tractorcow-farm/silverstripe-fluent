@@ -1,21 +1,84 @@
 da:
+  SilverStripe\CMS\Controllers\CMSMain:
+    ARCHIVE: Arkiver
+  SilverStripe\CMS\Model\SiteTree:
+    BUTTONPUBLISHED: Udgivet
+    BUTTONSAVEPUBLISH: Udgiv
   TractorCow\Fluent\Control\LocaleAdmin:
     MENUTITLE: Sprog
   TractorCow\Fluent\Extension\FluentBadgeExtension:
     BadgeDefault: 'Standard sprog'
+    BadgeInvisible: 'Oversat til {locale}'
+    BadgeLocalised: '{type} er ikke synlig på dette sprog'
   TractorCow\Fluent\Extension\FluentExtension:
+    COPY_FROM: 'Kopier til {locale} fra:'
+    COPY_TO: 'Kopier fra {locale} til:'
     FLUENT_ICON_TOOLTIP: 'Dette felt kan oversættes'
+    LOCALISED: Oversat
+    Localise: Oversæt
+    NOSOURCE: 'Ingen kilde'
+    NOTLOCALISED: 'Ikke oversat'
+    Unlocalise: 'Annuller oversættelse(r)'
+    UnlocaliseTooltip: 'Fjern {name} fra nuværende sprog'
   TractorCow\Fluent\Extension\FluentFilteredExtension:
     FILTERED_LOCALES: 'Vis i følgende sprog'
     LOCALEFILTEREDHELP: 'Denne side er ikke synlig på dette sprog'
     LOCALEFILTEREDSHORT: Filteret
     TAB_LOCALES: Sprog
+    many_many_FilteredLocales: 'Filtrerede oversættelser'
   TractorCow\Fluent\Extension\FluentIsolatedExtension:
     has_one_Locale: Sprog
   TractorCow\Fluent\Extension\FluentSiteTreeExtension:
     LOCALECOPYANDPUBLISH: 'Kopier & udgiv'
     LOCALECOPYTODRAFT: 'Kopier til kladde'
+    LOCALESTATUSFLUENTDRAFT: 'Der er oprettet et udkast til denne oversættelse, men det offentliggjorte indhold kan stadig stamme fra en anden oversættelse. For at offentliggøre indholdet for denne oversættelse skal du bruge funktionen »Gem og offentliggør«.'
+    LOCALESTATUSFLUENTINHERITED: 'Indholdet på denne side kan stamme fra en anden oversættelse. Hvis du ønsker at oprette en selvstændig kopi af siden, skal du bruge en af de tilgængelige »Kopi«-funktioner.'
     LOCALESTATUSFLUENTINVISIBLE: 'Denne side er ikke synlig på dette sprog indtil den er tilføjet og udgivet.'
+    LOCALESTATUSFLUENTUNKNOWN: 'Der er ikke noget indhold tilgængeligt til siden. Lokalisér venligst indholdet, eller angiv en alternativ sprogindstilling.'
+  TractorCow\Fluent\Extension\FluentVersionedExtension:
+    DRAFT: Kladde
+    LIVENO: Nej
+    LIVEYES: Ja
+    MODIFIED: Ændret
+    NOSOURCE: 'Ingen kilde'
+    NOTLOCALISED: 'Ikke oversat'
+    PUBLISHED: Udgivet
+  TractorCow\Fluent\Extension\Traits\FluentAdminTrait:
+    ArchiveNotice: "Arkiver '{title}' og alle oversættelser."
+    ClearAllNotice: "Alle oversættelser er blevet fjernet for '{title}'."
+    CopyNotice: "'{title}' er kopieret til alle andre oversættelser."
+    DeleteNotice: "'{title}' og alle dens oversættelser er blevet slettet."
+    HideNotice: 'Posten »{title}« er nu skjult i {locale}'
+    Label_archiveFluent: 'Fjern offentliggørelse og arkiver (alle oversættelser)'
+    Label_clearFluent: "Ryd alt undtagen '{title}'"
+    Label_copyFluent: 'Kopier ›{title}‹ til andre oversættelser'
+    Label_deleteFluent: 'Slet (alle sprog)'
+    Label_hideFluent: "Skjul fra '{title}'"
+    Label_publishFluent: 'Gem & udgiv (alle sprog)'
+    Label_showFluent: "Vis i '{title}'"
+    Label_unpublishFluent: 'Annuller udgivelse (alle sprog)'
+    Localisation: Oversættelse
+    PublishNotice: "Udgav '{title}' på alle sprog"
+    ShowNotice: 'Posten »{title}« kan nu ses på {locale}'
+    UnpublishNotice: "Annullerede udgivelsen '{title}' på alle sprog."
+  TractorCow\Fluent\Extension\Traits\FluentBadgeTrait:
+    BadgeInherited: 'Nedarvet fra {locale}'
+    BadgeLocalised: 'Oversat til {locale}'
+    BaggeInvisible: '{type} har intet tilgængeligt indhold på {locale}; lokaliser {type} eller angiv en reserveindstilling for sproget'
+  TractorCow\Fluent\Extension\Traits\FluentObjectTrait:
+    TAB_LOCALISATION: Oversættelse
+  TractorCow\Fluent\Forms\DeleteAllLocalesAction:
+    Delete: 'Slet posten på alle sprog'
+  TractorCow\Fluent\Forms\DeleteLocaleAction:
+    DELETE: 'Slet i dette sprog'
+  TractorCow\Fluent\Forms\LocaleToggleColumn:
+    DISPLAY_IN: 'Synlig?'
+  TractorCow\Fluent\Forms\PublishAction:
+    PUBLISH: 'Udgiv på dette sprog'
+  TractorCow\Fluent\Forms\SaveLocaleAction:
+    SAVE: 'Gem på dette sprog'
+  TractorCow\Fluent\Forms\UnpublishAction:
+    UNPUBLISH: 'Annuller udgivelse på dette sprog'
   TractorCow\Fluent\Forms\VisibleLocalesColumn:
     LocalesTitle: Sprog
   TractorCow\Fluent\Model\Domain:
@@ -39,6 +102,7 @@ da:
       one: 'Et fald-tilbage sprog'
       other: '{count} fald-tilbage sprog'
     SINGULARNAME: 'Fald-tilbage sprog'
+    db_Sort: Sorter
     has_one_Locale: Sprog
   TractorCow\Fluent\Model\Locale:
     DOMAIN: Domæne
@@ -47,12 +111,19 @@ da:
     IS_DEFAULT_DESCRIPTION: 'Bemærk: Per-domæne specifikke sprog can gives på Sprog fanen, og vil overskrive denne værdi for specifikke domæner.'
     LOCALE: Sprog
     LOCALE_TITLE: Titel
+    PERMISSION: Oversættelse
     PLURALNAME: Sprog
     PLURALS:
       one: 'Et sprog'
       other: '{count} sprog'
     SINGULARNAME: Sprog
+    TIMEZONE: Tidszone
     UnsavedNotice: 'Du kan tilføje fald-tilbage sprog når du har gemt dette sprog.'
     db_Locale: Sprog
+    db_Sort: Sorter
+    db_Timezone: Tidszone
     db_Title: Titel
+    db_URLSegment: URLSegment
+    db_UseDefaultCode: 'Brug standardkode'
+    has_many_FallbackLocales: 'Standardsprog, der skal faldes tilbage på'
     has_one_Domain: Domæne
