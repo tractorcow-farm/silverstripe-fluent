@@ -407,8 +407,11 @@ class Locale extends DataObject implements PermissionProvider
             return $locale;
         }
 
-        // Get filtered locale
-        return Locale::get()->setUseCache(true)->find('Locale', $locale);
+        // This runs for every data query on a localised class, often hundreds of times per request.
+        // Look the locale up in the cached list of all locales instead of building a new DataList
+        // (and its SQL) each time; fall back to a query for locales created since the list was built.
+        return static::getCached()->find('Locale', $locale)
+            ?: Locale::get()->setUseCache(true)->find('Locale', $locale);
     }
 
     /**

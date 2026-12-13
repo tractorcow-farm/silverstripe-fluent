@@ -182,6 +182,27 @@ class LocaleTest extends SapphireTest
         $this->assertFalse($esES->getIsDefault());
     }
 
+    public function testGetByLocaleUsesCachedList()
+    {
+        $cached = Locale::getCached()->find('Locale', 'es_ES');
+        $this->assertNotNull($cached);
+        $this->assertSame($cached, Locale::getByLocale('es_ES'));
+        $this->assertNull(Locale::getByLocale('xx_XX'));
+    }
+
+    public function testGetByLocaleFindsLocaleCreatedAfterCaching()
+    {
+        // Build the cached list first
+        $this->assertNull(Locale::getCached()->find('Locale', 'de_DE'));
+
+        $locale = Locale::create(['Locale' => 'de_DE', 'URLSegment' => 'de']);
+        $locale->write();
+
+        $found = Locale::getByLocale('de_DE');
+        $this->assertNotNull($found);
+        $this->assertSame($locale->ID, $found->ID);
+    }
+
     public function testGetIsOnlyLocale()
     {
         $esUS = Locale::getByLocale('es_US');
