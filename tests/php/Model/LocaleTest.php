@@ -203,6 +203,15 @@ class LocaleTest extends SapphireTest
         $this->assertSame($locale->ID, $found->ID);
     }
 
+    public function testGetByLocaleForgetsDeletedLocale()
+    {
+        $this->assertNotNull(Locale::getByLocale('es_ES'));
+
+        Locale::getByLocale('es_ES')->delete();
+
+        $this->assertNull(Locale::getByLocale('es_ES'));
+    }
+
     public function testGetIsOnlyLocale()
     {
         $esUS = Locale::getByLocale('es_US');
