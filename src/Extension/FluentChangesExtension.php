@@ -3,6 +3,7 @@
 namespace TractorCow\Fluent\Extension;
 
 use SilverStripe\Core\Extension;
+use SilverStripe\ORM\DataObject;
 use SilverStripe\Versioned\ChangeSetItem;
 
 /**
@@ -13,6 +14,26 @@ use SilverStripe\Versioned\ChangeSetItem;
 class FluentChangesExtension extends Extension
 {
     /**
+     * Mark a localised record as modified when its version numbers show no change,
+     * because those numbers do not show all changes to localised records.
+     *
+     * @internal Shared with {@see FluentRecursivePublisherExtension}
+     */
+    public static function updateChangeTypeForRecord(string &$type, ?DataObject $record): void
+    {
+        if ($type !== ChangeSetItem::CHANGE_NONE || !$record) {
+            return;
+        }
+
+        foreach ($record->getExtensionInstances() as $extension) {
+            if ($extension instanceof FluentExtension) {
+                $type = ChangeSetItem::CHANGE_MODIFIED;
+                return;
+            }
+        }
+    }
+
+    /**
      * @see ChangeSetItem::getChangeType()
      *
      * @param string $type
@@ -21,17 +42,6 @@ class FluentChangesExtension extends Extension
      */
     protected function updateChangeType(&$type, $draftVersion, $liveVersion)
     {
-        if ($type !== ChangeSetItem::CHANGE_NONE) {
-            return;
-        }
-
-        // Mark any fluent object as modified if otherwise treated as null
-        $owner = $this->owner;
-        foreach ($owner->Object()->getExtensionInstances() as $extension) {
-            if ($extension instanceof FluentExtension) {
-                $type = ChangeSetItem::CHANGE_MODIFIED;
-                return;
-            }
-        }
+        FluentChangesExtension::updateChangeTypeForRecord($type, $this->owner->Object());
     }
 }
