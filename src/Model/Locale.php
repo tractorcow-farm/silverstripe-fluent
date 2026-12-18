@@ -138,6 +138,13 @@ class Locale extends DataObject implements PermissionProvider
      */
     protected static $locales_by_title;
 
+    /**
+     * RecordLocale objects for this locale, keyed by record class and ID
+     *
+     * @var array<string, RecordLocale|null>
+     */
+    private array $recordLocales = [];
+
     public function requireDefaultRecords(): void
     {
         parent::requireDefaultRecords();
@@ -613,6 +620,10 @@ class Locale extends DataObject implements PermissionProvider
     /**
      * Get details for the current object in this locale.
      *
+     * The result is cached on this Locale per record class and ID, so a later call in the
+     * same request returns the same RecordLocale even if the record was written in between.
+     * Call {@see self::flushCache()} to read the record again.
+     *
      * @return null|RecordLocale
      * @see FluentObjectTrait::LinkedLocales()
      */
@@ -624,13 +635,22 @@ class Locale extends DataObject implements PermissionProvider
             return null;
         }
 
-        $record = DataObject::get($recordClass)->byID($recordID);
-
-        if ($record) {
-            return RecordLocale::create($record, $this);
+        // Each column of the localisation GridField asks for this, so read the record once per row
+        $key = $recordClass . '#' . $recordID;
+        if (array_key_exists($key, $this->recordLocales)) {
+            return $this->recordLocales[$key];
         }
 
-        return null;
+        $record = DataObject::get($recordClass)->byID($recordID);
+
+        $this->recordLocales[$key] = $record ? RecordLocale::create($record, $this) : null;
+        return $this->recordLocales[$key];
+    }
+
+    public function flushCache(bool $persistent = true): static
+    {
+        $this->recordLocales = [];
+        return parent::flushCache($persistent);
     }
 
     /**
